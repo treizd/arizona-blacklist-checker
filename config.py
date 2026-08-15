@@ -1,3 +1,7 @@
+APP_NAME = "Blacklist Parser"
+AUTHOR = "Satoshi White"
+VERSION = "1.0"
+
 POST_IDS = {
     "MJ": 19862657,      # UID
     "MD": 51310308,      # UID
@@ -7,3 +11,5 @@ POST_IDS = {
     "GHETTO": 21608675,  # Nick
     "MAFIA": 21607615    # Nick
 }
+
+DEBUG = False

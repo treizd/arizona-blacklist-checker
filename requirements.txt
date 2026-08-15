@@ -1,0 +1,5 @@
+dukpy
+lxml
+packaging
+requests
+arizona-forum-api-async
