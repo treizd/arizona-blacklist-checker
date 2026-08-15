@@ -13,3 +13,22 @@ POST_IDS = {
 }
 
 DEBUG = False
+
+import os, sys
+def get_base_dir() -> str:
+    if sys.platform == "win32":
+        root = os.environ.get("APPDATA") or os.path.expanduser("~")
+    elif sys.platform == "darwin":
+        root = os.path.expanduser("~/Library/Application Support")
+    else:
+        root = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    return os.path.join(root, APP_NAME)
+
+def get_app_dir() -> str:
+    if getattr(sys, "frozen", False) or "compiled" in globals():
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+BASE_PATH = get_base_dir()
+TEXTS_PATH = os.path.join(BASE_PATH, "texts")
+os.makedirs(TEXTS_PATH, exist_ok=True)
