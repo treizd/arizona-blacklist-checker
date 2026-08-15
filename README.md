@@ -5,7 +5,7 @@ Lua скрипт для проверки организаций на ЧСник�
 [![image.png](https://i.postimg.cc/brSB22XM/image.png)](https://postimg.cc/p5xZwrLY)
 
 # Куда скрипт сохраняет базу?
-Скрипт сохраняет базу данных ЧСников по веткам в ту же папку, где запускается скрипт в файл ```blacklist.json```
+Скрипт сохраняет базу данных ЧСников в ```C:\Users\User\AppData\Roaming\Blacklist Helper```, проще: Win+R -> ```%appdata%``` -> ```Blacklist Helper```
 
 # Аутетнтификация
 Поскольку этот скрипт использует библиотеку, имитирующую действия залогиненного пользователя ([Arizona Forum API Async by fakelag28](https://github.com/fakelag28/Arizona-Forum-API-Async/)), вам потребуются Cookie из вашей браузерной сессии на forum.arizona-rp.com: 
