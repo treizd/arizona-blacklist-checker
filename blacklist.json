@@ -437,7 +437,8 @@
         "Kuks_Rainbow": "1989642",
         "Mason_Kraken": "1456849",
         "Benjamin_Angels": "1894344",
-        "Walten_Shaker": "3708955"
+        "Walten_Shaker": "3708955",
+        "Rei_Overbulling": "2326728"
     },
     "MH": {
         "Leonid_Lednev": "1860780",
@@ -757,7 +758,12 @@
         "Kuks_Rainbow": "1989642",
         "Benjamin_Angels": "1894344",
         "Fasszy_Nechiporenko": "2235407",
-        "Walten_Shaker": "3708955"
+        "Walten_Shaker": "3708955",
+        "Hugo_Legenda": "2318271",
+        "Rocky_Saint": "4998008",
+        "Winchester_Stealer": "1851540",
+        "Winchester_Strange": "1277487",
+        "Rei_Overbulling": "2326728"
     },
     "MSP": {
         "Smok_Saint": "2062851",
@@ -834,6 +840,7 @@
         "Dominic_Beretti": "1429203",
         "Raid_Shadow": "529937",
         "Katia_Murnay": "1365901",
+        "Rei_Overbulling": "2326728",
         "Kai_Russell": "855601",
         "Denys_Tatarchuk": "1199804",
         "Pasha_Overbulling": "1989921",
@@ -843,7 +850,8 @@
         "Fasszy_Nechiporenko": "2235407",
         "Fred_Macalister": "1546861",
         "Toxic_Queenie": "2323403",
-        "Walten_Shaker": "3708955"
+        "Walten_Shaker": "3708955",
+        "Amnezia_Degan": "1277487"
     },
     "GHETTO": {
         "Krystall_Martini": null,
@@ -875,7 +883,8 @@
         "Real_TrapEmpire": null,
         "Juveline_Crime": null,
         "Matteo_Bentley": null,
-        "Captimsya_NaSwage": null
+        "Captimsya_NaSwage": null,
+        "ВАНЕК": null
     },
     "MAFIA": {
         "Mitsuharu_Oonishi": null,

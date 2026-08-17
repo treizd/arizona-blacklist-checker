@@ -14,30 +14,34 @@ def find_nicks_and_ids(string, custom_alt_patterns=None, thr=None):
             string = re.sub(pattern, "", string)
 
     # ДО ИЗМЕНЕНИЯ БАГОВ В ПОСТАХ AKA костыли [NOTE]
-    string = string.replace("Samuel_Montaya", "") if thr == "MH" else string # МЗ
-    string = string.replace("Maison_Gambino", "") if thr == "CA" else string # ЦУ
-    string = string.replace("Charles_Andriano", "") if thr == "CA" else string # ЦУ
-    string = string.replace("Franchesko_Bruno", "") if thr == "CA" else string # ЦУ
-    string = string.replace("Hugo_Legenda", "") if thr == "CA" else string # ЦУ
-    string = string.replace("Rocky_Saint", "") if thr == "CA" else string # ЦУ
-    string = string.replace("( Misaki_NaLune)", "") if thr == "CA" else string # ЦУ
-    string = string.replace("Vito Thompson", "Vito_Thompson") if thr == "CA" else string # ЦУ
-    string = string.replace("Rei Overbulling [2326728]", "") if thr == "CA" else string # ЦУ
-    string = string.replace("Winchester_Stealer", "") if thr in ("CA", "MSP") else string # ЦУ
-    string = string.replace("ВАНЕК", "") if thr == "GHETTO" else string # ГЕТТО
-    string = string.replace("Rei _Overbulling", "", 1) if thr == "MD" else string # МО
-    string = string.replace("2326728", "") if thr == "MD" else string # МО
-    string = string.replace("Rei _Overbulling", "") if thr == "MD" else string # МО
-    string = string.replace("Alekss_Kamaz", "") if thr == "MSP" else string # ТСР
-    string = string.replace("Amnezia_Degan", "") if thr == "MSP" else string # ТСР
-    string = string.replace("Pawel_King", "") if thr == "MSP" else string# ТСР
-    string = string.replace("Hao_Brooks", "") if thr == "MSP" else string # ТСР
-    string = string.replace("(жб на лидеров10294404)", "") if thr == "MSP" else string # ТСР
-    string = string.replace("Jeriko Morton", "Jeriko_Morton") if thr == "MSP" else string # ТСР
-    string = string.replace("2326728", "") if thr == "MSP" else string # ТСР
+    string = string.replace("Samuel_Montaya", "") if thr == "MH" else string # МЗ | Не найдено
 
+    string = string.replace("Maison_Gambino", "") if thr == "CA" else string # ЦУ | Не найдено
+    string = string.replace("Charles_Andriano", "") if thr == "CA" else string # ЦУ | Не найдено
+    string = string.replace("Franchesko_Bruno", "") if thr == "CA" else string # ЦУ | Не найдено
 
-    
+    string = string.replace("Pawel_King", "") if thr == "MSP" else string# ТСР | Не найдено
+    string = string.replace("Hao_Brooks", "") if thr == "MSP" else string # ТСР | Не найдено
+    string = string.replace("Alekss_Kamaz", "") if thr == "MSP" else string # ТСР | Не найдено
+
+    string = string.replace("Hugo_Legenda", "") if thr == "CA" else string # ЦУ | 2318271
+    string = string.replace("Rocky_Saint", "") if thr == "CA" else string # ЦУ | 4998008
+    string = string.replace("Winchester_Stealer", "") if thr in ("CA", "MSP") else string # ЦУ | 1851540, 1277487
+
+    string = string.replace("Amnezia_Degan", "") if thr == "MSP" else string # ТСР | 1277487
+
+    string = string.replace("( Misaki_NaLune)", "") if thr == "CA" else string # ЦУ | Баг: лишний пробел
+    string = string.replace("Vito Thompson", "Vito_Thompson") if thr == "CA" else string # ЦУ | Баг: ник не по форме
+    string = string.replace("Rei Overbulling [2326728]", "") if thr == "CA" else string # ЦУ | Баг: дублирование
+
+    string = string.replace("ВАНЕК", "") if thr == "GHETTO" else string # ГЕТТО | Баг: НРП ник
+
+    string = string.replace("Rei _Overbulling", "") if thr == "MD" else string # МО | Баг: дублирование
+    string = string.replace("2326728", "") if thr == "MD" else string # МО | Баг: дублирование
+
+    string = string.replace("(жб на лидеров10294404)", "") if thr == "MSP" else string # ТСР | Баг: срабатывание паттерна ID
+    string = string.replace("Jeriko Morton", "Jeriko_Morton") if thr == "MSP" else string # ТСР | Баг: ник не по форме
+    string = string.replace("Rei Overbulling", "Rei_Overbulling") if thr == "MSP" else string # ТСР | Баг: ник не по форме
 
     match_nicks = re.findall(nicks_pattern, string)
     match_ids = re.findall(ids_pattern, string)
@@ -55,18 +59,40 @@ def find_strings(content, start_index, phrase) -> list:
             break
     return content[start_index - 1:i]
 
+def add_broken():
+    broken = {}
+
+    broken["CA"] = {}
+    broken["CA"]["Hugo_Legenda"] = "2318271"
+    broken["CA"]["Rocky_Saint"] = "4998008"
+    broken["CA"]["Winchester_Stealer"] = "1851540"
+    broken["CA"]["Winchester_Strange"] = "1277487"
+    broken["CA"]["Rei_Overbulling"] = "2326728"
+
+    broken["MD"] = {}
+    broken["MD"]["Rei_Overbulling"] = "2326728"
+    
+    broken["MSP"] = {}
+    broken["MSP"]["Amnezia_Degan"] = "1277487"
+    broken["MSP"]["Rei_Overbulling"] = "2326728"
+
+    broken["GHETTO"] = {}
+    broken["GHETTO"]["ВАНЕК"] = None
+
+    return broken
+
+
 
 def root_function():
     blacklist_players = {}
     for branch in POST_IDS:
         blacklist_players[branch] = {}
+
+        
         with open(f"texts/{branch}.txt", "r", encoding="utf-8") as f:
             content = f.read().splitlines()
 
-        if DEBUG:
-            if branch != "MJ":
-                continue
-
+    
         if branch == "MAFIA": # СДЕЛАНО
             
             string = " ".join(find_strings(content, 17, "Вы так же можете оставить вашу жалобу на мафиози, она будет рассмотрена."))
@@ -131,6 +157,11 @@ def root_function():
                 if nick not in blacklist_players[branch]:
                     blacklist_players[branch][nick] = uid
 
+    to_add = add_broken()
+
+    for branch in to_add:
+        for nickname in to_add[branch]:
+            blacklist_players[branch][nickname] = to_add[branch][nickname]
         
     return blacklist_players
 
